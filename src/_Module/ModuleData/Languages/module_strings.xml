@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Encyclopedia Battle Records: English texts. This file is also the template for translations.
+  To translate: copy this file into a language folder (for example Languages\DE), set the tag below
+  to that language, and translate only the text="..." values. Keep each id, and keep {WORDS} in braces
+  as they are: the mod fills them in. See TRANSLATING.md.
+-->
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+  <tags>
+    <tag language="English" />
+  </tags>
+  <strings>
+    <string id="EncyclopediaBattleRecords_fielded" text="Fielded" />
+    <string id="EncyclopediaBattleRecords_battles" text="Battles" />
+    <string id="EncyclopediaBattleRecords_kills" text="Kills" />
+    <string id="EncyclopediaBattleRecords_deaths" text="Deaths" />
+    <string id="EncyclopediaBattleRecords_defeats" text="Defeats" />
+    <string id="EncyclopediaBattleRecords_wounded" text="Wounded" />
+    <string id="EncyclopediaBattleRecords_routed" text="Routed" />
+    <string id="EncyclopediaBattleRecords_dmgDealt" text="Dmg Dealt" />
+    <string id="EncyclopediaBattleRecords_dmgTaken" text="Dmg Taken" />
+    <string id="EncyclopediaBattleRecords_troopKills" text="Troop Kills" />
+    <string id="EncyclopediaBattleRecords_heroKills" text="Hero Kills" />
+    <string id="EncyclopediaBattleRecords_banditKills" text="Bandit Kills" />
+    <string id="EncyclopediaBattleRecords_mercKills" text="Merc Kills" />
+    <string id="EncyclopediaBattleRecords_avgKills" text="Avg Kills" />
+    <string id="EncyclopediaBattleRecords_avgDeaths" text="Avg Deaths" />
+    <string id="EncyclopediaBattleRecords_avgDefeats" text="Avg Defeats" />
+    <string id="EncyclopediaBattleRecords_avgRouts" text="Avg Routs" />
+    <string id="EncyclopediaBattleRecords_kdRatio" text="K/D Ratio" />
+    <string id="EncyclopediaBattleRecords_avgDmg" text="Avg Dmg" />
+    <string id="EncyclopediaBattleRecords_avgTaken" text="Avg Taken" />
+    <string id="EncyclopediaBattleRecords_title" text="Battle Record" />
+    <string id="EncyclopediaBattleRecords_totalsTitle" text="Totals" />
+    <string id="EncyclopediaBattleRecords_targetsTitle" text="Kills by Target" />
+    <string id="EncyclopediaBattleRecords_troopAveragesTitle" text="Averages (per 100 soldiers fielded)" />
+    <string id="EncyclopediaBattleRecords_heroAveragesTitle" text="Averages (per 100 battles)" />
+    <string id="EncyclopediaBattleRecords_label" text="{NAME}:" />
+  </strings>
+</base>

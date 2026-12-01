@@ -6,7 +6,7 @@ Paste each part into the matching field when you add the mod on Nexus Mods (Uplo
 
 - **Mod name:** Encyclopedia Battle Records
 - **Category:** User Interface
-- **Version:** 1.0.1
+- **Version:** 1.0.2
 - **Language:** English
 - **Created by:** joemamawon
 - **Requirements:** see the Requirements part below.
@@ -129,26 +129,26 @@ Hosted on postimages.org (gallery: https://postimg.cc/gallery/MMcWfb1/795a68e3),
 
 ## Files
 
-Latest release, `EncyclopediaBattleRecords-1.0.1.7z` (Claude sends it):
+Latest release, `EncyclopediaBattleRecords-1.0.2.7z` (Claude sends it):
 - **File category:** Main
 - **Display name:** Encyclopedia Battle Records
-- **File version:** 1.0.1, with "Update mod version to match this file's version" ticked
+- **File version:** 1.0.2, with "Update mod version to match this file's version" ticked
 - **Description:**
   ```
   For Bannerlord v1.3.14 to v1.5.7. Requires Harmony and UIExtenderEx.
 
-  Updated for Bannerlord v1.5.7.
+  Encyclopedia Battle Records can now be translated.
   ```
 - **Downloads:** allow mod manager download, and set as primary file for download.
 - **Changelog:**
   ```
-  Updated for Bannerlord v1.5.7
-  Works on every game version from v1.3.14 to v1.5.7
+  Added: Encyclopedia Battle Records can now be translated into other languages
   ```
 
-1.0.1 works on v1.3.14 to v1.5.7, so set the 1.0.0 file's category to Old.
+Set the 1.0.1 file's category to Old (1.0.0 is already Old).
 
 Earlier releases:
+- **1.0.1** (Bannerlord v1.3.14 to v1.5.7): updated for Bannerlord v1.5.7.
 - **1.0.0** (Bannerlord v1.4.8): initial release.
 
 ## Requirements

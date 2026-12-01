@@ -41,6 +41,8 @@ Based on ideas from LesserScholar's [Kill Counter](https://www.nexusmods.com/mou
 
 Works with Bannerlord v1.3.14 to v1.5.7. Requires Harmony and UIExtenderEx.
 
+Every text can be translated: see [TRANSLATING.md](TRANSLATING.md).
+
 ## Building
 
 Copy `EncyclopediaBattleRecords.local.props.example` to `EncyclopediaBattleRecords.local.props` and set the paths, then build `src\EncyclopediaBattleRecords.csproj` (`Stable_Debug` or `Stable_Release`, x64). The module is staged in `dist\EncyclopediaBattleRecords`. Pass `-p:DeployToMods=true` to also copy it to `ModsDeployFolder`. Release builds also pack `dist\EncyclopediaBattleRecords-<version>.7z`.

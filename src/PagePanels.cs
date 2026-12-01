@@ -96,7 +96,7 @@ namespace EncyclopediaBattleRecords
         }
 
         private static void Add(MBBindingList<StringPairItemVM> rows, string name, string value) =>
-            rows.Add(new StringPairItemVM(Text(name) + ":", value));
+            rows.Add(new StringPairItemVM(LabelText(name), value));
 
         /// <summary>
         /// The section's markup, shared by both pages. Brushes and sizes are the hero page's own stats grid; columns differ per page.

@@ -88,6 +88,8 @@ internal static class Program
         Check(D(5000, 100) == 50 && D(5000, 0) == 0, "damage per soldier: 5000 over 100 fielded = 50, none fielded = 0");
         Check(P(30, 120) == 25 && P(5, 0) == 0, "per 100 soldiers: 30 over 120 fielded = 25, none fielded = 0");
 
+        CheckLanguageFiles(mod, Path.GetFullPath(Path.Combine(Path.GetDirectoryName(dll), @"..\..\ModuleData\Languages")));
+
         var unitPage = ApplyPrefabs(mod, "EncyclopediaUnitPage", "EncyclopediaBattleRecords.UnitPageMixin", "EncyclopediaBattleRecords.UnitPageStackPrefab", "EncyclopediaBattleRecords.UnitPagePrefab");
         var stack = unitPage?.SelectNodes("descendant::ListPanel[@Id='InnerPanel']/Children/*");
         Check(stack != null && stack.Count == 2
@@ -222,6 +224,45 @@ internal static class Program
         }
 
         return doc;
+    }
+
+    /// <summary>
+    /// Translatable: every "{=id}English" text constant in the mod has an entry with exactly that English text in the
+    /// module's module_strings.xml (no extras), and language_data.xml makes the game load that file.
+    /// </summary>
+    private static void CheckLanguageFiles(Assembly mod, string folder)
+    {
+        var code = mod.GetTypes()
+            .SelectMany(t => t.GetFields(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
+            .Where(f => f.IsLiteral && f.FieldType == typeof(string))
+            .Select(f => (string)f.GetRawConstantValue())
+            .Select(v => System.Text.RegularExpressions.Regex.Match(v, @"^\{=([^}]+)\}(.*)$", System.Text.RegularExpressions.RegexOptions.Singleline))
+            .Where(m => m.Success)
+            .ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value);
+
+        string strings = Path.Combine(folder, "module_strings.xml");
+        string data = Path.Combine(folder, "language_data.xml");
+        if (!File.Exists(strings) || !File.Exists(data))
+        {
+            Check(false, $"language files exist in {folder}");
+            return;
+        }
+
+        var file = new XmlDocument();
+        file.Load(strings);
+        var entries = file.SelectNodes("//strings/string").Cast<XmlElement>()
+            .ToDictionary(e => e.GetAttribute("id"), e => e.GetAttribute("text"));
+        var missing = code.Where(c => !entries.TryGetValue(c.Key, out var text) || text != c.Value).Select(c => c.Key).ToList();
+        var extra = entries.Keys.Where(k => !code.ContainsKey(k)).ToList();
+        Check(code.Count > 0 && missing.Count == 0 && extra.Count == 0,
+            $"module_strings.xml has all {code.Count} texts from the code with the same English"
+            + (missing.Count == 0 ? "" : $" (missing or different: {string.Join(", ", missing)})")
+            + (extra.Count == 0 ? "" : $" (not in the code: {string.Join(", ", extra)})"));
+
+        var languageData = new XmlDocument();
+        languageData.Load(data);
+        Check(languageData.SelectSingleNode("/LanguageData[@id='English']/LanguageFile[@xml_path='module_strings.xml']") != null,
+            "language_data.xml loads module_strings.xml for English");
     }
 
     private static void CheckField(string vmName, string field, string fieldType)

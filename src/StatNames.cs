@@ -6,6 +6,8 @@ namespace EncyclopediaBattleRecords
     /// One name per stat, shared by the Sort By lists and the Battle Record panels so both always say the same thing. Kept short
     /// enough for the Sort By dropdown (about 11 characters). "Avg" stats are per 100 soldiers fielded (per 100 battles for a
     /// hero), except damage, which is per soldier (per battle). The panels' Averages heading names only the per-100 unit.
+    /// Every text here has the same English text in ModuleData\Languages\module_strings.xml, which translations copy;
+    /// tools\PatchCheck checks the two match.
     /// </summary>
     internal static class StatNames
     {
@@ -38,7 +40,12 @@ namespace EncyclopediaBattleRecords
         public const string TroopAveragesTitle = "{=EncyclopediaBattleRecords_troopAveragesTitle}Averages (per 100 soldiers fielded)";
         public const string HeroAveragesTitle = "{=EncyclopediaBattleRecords_heroAveragesTitle}Averages (per 100 battles)";
 
+        /// <summary>A Battle Record row's label: the stat's name and a colon, as one text so translators can space or order it.</summary>
+        public const string Label = "{=EncyclopediaBattleRecords_label}{NAME}:";
+
         public static string Text(string name) => new TextObject(name).ToString();
+
+        public static string LabelText(string name) => new TextObject(Label).SetTextVariable("NAME", Text(name)).ToString();
 
         /// <summary>The Sort By list's number formats, also used by the panels.</summary>
         public const string CountFormat = "N0";
