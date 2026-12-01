@@ -51,6 +51,9 @@ namespace EncyclopediaBattleRecords
         private static EncyclopediaSortController Sort(string name, string format, Func<BattleRecords, CharacterObject, double> value) =>
             new EncyclopediaSortController(new TextObject(name), new RecordComparer(format, value));
 
+        /// <summary>Whether a hero list comparer is one of this mod's sorts (SortHeaderMixin sizes their header).</summary>
+        internal static bool IsOwnComparer(EncyclopediaListItemComparerBase comparer) => comparer is RecordComparer;
+
         private sealed class RecordComparer : DefaultEncyclopediaHeroPage.EncyclopediaListHeroComparer
         {
             private readonly string _format;

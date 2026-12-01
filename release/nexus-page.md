@@ -76,14 +76,14 @@ Each troop page shows a Battle Record section above the upgrade tree, and each h
 
 [size=4][b]Compatibility[/b][/size]
 [list]
-[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13792]Encyclopedia Filters Extended[/url] - Compatible - adds filters and list columns; both add Sort By options and work together.
-[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13623]Encyclopedia Extender Reforged[/url] - Compatible - adds its own hero page sections alongside the Battle Record section.
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13623]Encyclopedia Filters Extended[/url] - Compatible - adds filters and list columns. On the hero list, this mod's sort names in the list header use its column headers' size, so they fit beside its columns.
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13792]Encyclopedia Extender Reforged[/url] - Compatible - adds its own hero page sections alongside the Battle Record section.
 [*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3793]Kill Counter[/url] - Partially compatible - with both installed, both show kill counts and a Kills sort, and their numbers differ because Kill Counter also counts tournaments, arenas and team kills. Nothing breaks, but it's redundant: disable Kill Counter.
 [/list]
 
 [size=4][b]Recommended[/b][/size]
 [list]
-[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13792]Encyclopedia Filters Extended[/url]: narrow the troop or hero list first (by culture, type and more), then sort it by a battle record.
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/13623]Encyclopedia Filters Extended[/url]: narrow the troop or hero list first (by culture, type and more), then sort it by a battle record.
 [/list]
 
 [size=4][b]Troubleshooting and bug reports[/b][/size]
@@ -92,7 +92,7 @@ Each troop page shows a Battle Record section above the upgrade tree, and each h
 [*][b]Every troop shows "-":[/b] no battles have been recorded since you added the mod. Records build up as battles happen anywhere on the map, usually within a few in-game days.
 [*][b]"Cannot load EncyclopediaBattleRecords.dll":[/b] Windows blocked the download. Unblock the DLL (see Manual Installation).
 [/list]
-For anything else, post a comment or bug report with your game version, your mod list, the crash report if there was one, and EncyclopediaBattleRecords.log from Documents\Mount and Blade II Bannerlord\Configs\ModLogs.
+For anything else, post a comment or bug report with the ButterLib crash report if there was one, and EncyclopediaBattleRecords.log from Documents\Mount and Blade II Bannerlord\Configs\ModLogs.
 
 [size=4][b]Credits[/b][/size]
 [list]
@@ -138,14 +138,16 @@ Latest release, `EncyclopediaBattleRecords-1.0.2.7z` (Claude sends it):
   For Bannerlord v1.3.14 to v1.5.7. Requires Harmony and UIExtenderEx.
 
   Encyclopedia Battle Records can now be translated.
+  Encyclopedia Battle Records' sort names no longer run into Encyclopedia Filters Extended's columns on the hero list.
   ```
 - **Downloads:** allow mod manager download, and set as primary file for download.
 - **Changelog:**
   ```
   Added: Encyclopedia Battle Records can now be translated into other languages
+  Fixed: with Encyclopedia Filters Extended, this mod's sort names in the hero list's header ran into its columns
   ```
 
-Set the 1.0.1 file's category to Old (1.0.0 is already Old).
+Set the previous file's category to Old.
 
 Earlier releases:
 - **1.0.1** (Bannerlord v1.3.14 to v1.5.7): updated for Bannerlord v1.5.7.

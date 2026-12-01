@@ -104,7 +104,9 @@ internal static class Program
 
         // Every method patched at module load: ours via Harmony, and the page VM methods UIExtenderEx patches for the mixins.
         var patched = Harmony.GetAllPatchedMethods().Where(m => Harmony.GetPatchInfo(m).Owners.Contains("encyclopediabattlerecords")).ToList();
-        foreach (var mixinName in new[] { "EncyclopediaBattleRecords.UnitPageMixin", "EncyclopediaBattleRecords.HeroPageMixin" })
+        CheckSortHeader(mod);
+
+        foreach (var mixinName in new[] { "EncyclopediaBattleRecords.UnitPageMixin", "EncyclopediaBattleRecords.HeroPageMixin", "EncyclopediaBattleRecords.SortHeaderMixin" })
         {
             var mixin = mod.GetType(mixinName, true);
             var vm = mixin.BaseType.GetGenericArguments()[0];
@@ -263,6 +265,32 @@ internal static class Program
         languageData.Load(data);
         Check(languageData.SelectSingleNode("/LanguageData[@id='English']/LanguageFile[@xml_path='module_strings.xml']") != null,
             "language_data.xml loads module_strings.xml for English");
+    }
+
+    /// <summary>
+    /// The sort header patch finds exactly one SortedValueLabel in the game's list page, binds only properties the mixin has,
+    /// and the mixin can tell this mod's hero sorts apart (an unknown comparer is not shrunk).
+    /// </summary>
+    private static void CheckSortHeader(Assembly mod)
+    {
+        var type = mod.GetType("EncyclopediaBattleRecords.SortHeaderPrefab", true);
+        string xpath = (string)type.GetField("XPath").GetValue(null);
+        var doc = new XmlDocument();
+        doc.Load(Path.Combine(Game, @"Modules\SandBox\GUI\Prefabs\Encyclopedia\EncyclopediaList\EncyclopediaItemList.xml"));
+        int matches = doc.SelectNodes(xpath).Count;
+        Check(matches == 1, $"EncyclopediaItemList: SortHeaderPrefab \"{xpath}\" matches one node (got {matches})");
+
+        var mixin = mod.GetType("EncyclopediaBattleRecords.SortHeaderMixin", true);
+        var attributes = (System.Collections.IEnumerable)type.GetProperty("Attributes").GetValue(Activator.CreateInstance(type));
+        var bound = attributes.Cast<object>()
+            .Select(a => (string)a.GetType().GetProperty("Value").GetValue(a))
+            .Select(v => v.TrimStart('@'))
+            .ToList();
+        Check(bound.Count == 2 && bound.All(p => mixin.GetProperty(p) != null),
+            $"EncyclopediaItemList: SortHeaderPrefab binds {string.Join(", ", bound)}, which exist on {mixin.Name}");
+
+        var isOwn = mod.GetType("EncyclopediaBattleRecords.HeroSortPatch", true).GetMethod("IsOwnComparer", BindingFlags.Static | BindingFlags.NonPublic);
+        Check(!(bool)isOwn.Invoke(null, new object[] { null }), "a missing or foreign hero comparer keeps the game's header size");
     }
 
     private static void CheckField(string vmName, string field, string fieldType)
